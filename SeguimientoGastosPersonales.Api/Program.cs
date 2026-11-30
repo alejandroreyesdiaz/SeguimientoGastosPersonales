@@ -43,8 +43,41 @@ namespace SeguimientoGastosPersonales.Api
                 options.SuppressModelStateInvalidFilter = true;
             });
 
+            builder.Services.AddEndpointsApiExplorer();
+
+            builder.Services.AddSwaggerGen(options =>
+            {
+                options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
+                {
+                    Title = "Seguimiento de Gastos Personales API",
+                    Version = "v1",
+                    Description = "API REST para el registro y seguimiento de ingresos y gastos personales."
+                });
+
+                options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = Microsoft.OpenApi.SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    In = Microsoft.OpenApi.ParameterLocation.Header,
+                    Description = "Ingrese el token JWT."
+                });
+
+                options.AddSecurityRequirement(document =>
+                new Microsoft.OpenApi.OpenApiSecurityRequirement
+                {
+                [
+                 new Microsoft.OpenApi.OpenApiSecuritySchemeReference(
+                "Bearer",
+                document
+                  )
+                  ] = []
+                });
+
+            });
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+           // builder.Services.AddOpenApi();
 
             //builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
             //builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
@@ -99,10 +132,16 @@ namespace SeguimientoGastosPersonales.Api
 
             app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-            if (app.Environment.IsDevelopment())
+            app.UseSwagger();
+
+            app.UseSwaggerUI(options =>
             {
-                app.MapOpenApi();
-            }
+                options.SwaggerEndpoint(
+                    "/swagger/v1/swagger.json",
+                    "Seguimiento de Gastos Personales API v1"
+                );
+                options.RoutePrefix = "swagger";
+            });
 
             app.UseHttpsRedirection();
 
