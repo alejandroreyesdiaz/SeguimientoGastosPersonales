@@ -1,5 +1,4 @@
-﻿
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SeguimientoGastosPersonales.Api.Response;
 using SeguimientoGastosPersonales.Core.DTOs;
@@ -46,7 +45,7 @@ namespace SeguimientoGastosPersonales.API.Controllers
             return Ok(response);
         }
 
-        //get
+        // GET: api/Usuario/5
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetUsuarioById(int id)
         {
@@ -64,7 +63,6 @@ namespace SeguimientoGastosPersonales.API.Controllers
 
             return Ok(response);
         }
-
 
         // POST: api/Usuario
         [AllowAnonymous]
@@ -97,10 +95,12 @@ namespace SeguimientoGastosPersonales.API.Controllers
 
                 var resultDto = _mapper.Map<UsuarioDto>(usuario);
 
+                var response = new ApiResponse<UsuarioDto>(resultDto);
+
                 return CreatedAtAction(
                     nameof(GetUsuarioById),
                     new { id = usuario.Id },
-                    resultDto);
+                    response);
             }
             catch (BusinessException)
             {

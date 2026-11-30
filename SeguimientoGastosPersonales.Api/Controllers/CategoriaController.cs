@@ -1,5 +1,4 @@
-﻿
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SeguimientoGastosPersonales.Api.Response;
 using SeguimientoGastosPersonales.Core.DTOs;
@@ -33,7 +32,6 @@ namespace SeguimientoGastosPersonales.API.Controllers
             _actualizarValidator = actualizarValidator;
         }
 
-     
         [HttpGet]
         public async Task<IActionResult> GetAllCategorias()
         {
@@ -65,6 +63,7 @@ namespace SeguimientoGastosPersonales.API.Controllers
 
             return Ok(response);
         }
+
         // POST: api/Categoria
         [HttpPost]
         public async Task<IActionResult> CrearCategoria(
@@ -92,10 +91,12 @@ namespace SeguimientoGastosPersonales.API.Controllers
 
                 var resultDto = _mapper.Map<CategoriaDto>(categoria);
 
+                var response = new ApiResponse<CategoriaDto>(resultDto);
+
                 return CreatedAtAction(
                     nameof(GetCategoriaById),
                     new { id = categoria.Id },
-                    resultDto);
+                    response);
             }
             catch (BusinessException)
             {

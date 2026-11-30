@@ -1,5 +1,4 @@
-﻿
-using AutoMapper;
+﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using SeguimientoGastosPersonales.Api.Response;
 using SeguimientoGastosPersonales.Core.DTOs;
@@ -106,10 +105,13 @@ namespace SeguimientoGastosPersonales.API.Controllers
                 var resultDto =
                     _mapper.Map<MovimientoDto>(movimiento);
 
+                var response =
+                    new ApiResponse<MovimientoDto>(resultDto);
+
                 return CreatedAtAction(
                     nameof(GetMovimientoById),
                     new { id = movimiento.Id },
-                    resultDto);
+                    response);
             }
             catch (BusinessException)
             {
@@ -153,10 +155,13 @@ namespace SeguimientoGastosPersonales.API.Controllers
                 var resultDto =
                     _mapper.Map<MovimientoDto>(movimiento);
 
+                var response =
+                    new ApiResponse<MovimientoDto>(resultDto);
+
                 return CreatedAtAction(
                     nameof(GetMovimientoById),
                     new { id = movimiento.Id },
-                    resultDto);
+                    response);
             }
             catch (BusinessException)
             {
@@ -226,7 +231,10 @@ namespace SeguimientoGastosPersonales.API.Controllers
                 var resultDto =
                     _mapper.Map<MovimientoDto>(movimiento);
 
-                return Ok(resultDto);
+                var response =
+                    new ApiResponse<MovimientoDto>(resultDto);
+
+                return Ok(response);
             }
             catch (BusinessException)
             {
