@@ -110,15 +110,21 @@ dotnet run --project SeguimientoGastosPersonales.Api
 
 La dirección local dependerá de la configuración de ejecución del proyecto.
 
-## 8. API publicada
+## 8. API publicada y documentación
 
-La API se encuentra desplegada en Azure App Service.
+La API se encuentra desplegada en Azure App Service y cuenta con documentación interactiva mediante Swagger UI.
 
-**URL base:**
+**Documentación Swagger:**
+
+https://seguimiento-gastos-api-dqc0ethjdyc3f9bh.chilecentral-01.azurewebsites.net/swagger
+
+Desde Swagger es posible consultar los endpoints disponibles, revisar sus parámetros y respuestas, y realizar pruebas directamente desde la interfaz.
+
+La documentación incluye los mecanismos de autenticación JWT, permitiendo introducir un token Bearer mediante la opción **Authorize** para probar los endpoints protegidos.
+
+**URL base de la API:**
 
 https://seguimiento-gastos-api-dqc0ethjdyc3f9bh.chilecentral-01.azurewebsites.net
-
-Los endpoints permiten realizar operaciones de registro, autenticación, gestión de categorías, movimientos financieros, balances y reportes.
 
 ## 9. Pruebas
 
